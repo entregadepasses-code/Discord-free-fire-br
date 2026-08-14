@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= guild.name %> — FREE FIRE BR</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🔥 FREE FIRE BR</h1>
+    <a class="btn secondary" href="/dashboard">← Meus servidores</a>
+  </header>
+
+  <div class="container">
+    <h2><%= guild.name %></h2>
+
+    <!-- Liberar / Remover grupo -->
+    <div class="card">
+      <div class="toggle-row">
+        <div>
+          <strong>Status do servidor</strong>
+          <div class="tag"><%= config.liberado ? 'Liberado' : 'Bloqueado' %></div>
+        </div>
+        <div>
+          <form method="POST" action="/dashboard/<%= guild.id %>/liberado" style="display:inline;">
+            <input type="hidden" name="liberado" value="<%= !config.liberado %>" />
+            <button class="btn <%= config.liberado ? 'danger' : '' %>" type="submit">
+              <%= config.liberado ? 'Bloquear grupo' : 'Liberar grupo' %>
+            </button>
+          </form>
+          <form method="POST" action="/dashboard/<%= guild.id %>/sair" style="display:inline;"
+                onsubmit="return confirm('Tem certeza que quer remover o bot deste servidor?');">
+            <button class="btn danger" type="submit">Sair do servidor</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anti-Link -->
+    <div class="card">
+      <h3>🔒 Sistema Anti-Link</h3>
+      <form method="POST" action="/dashboard/<%= guild.id %>/antilink">
+        <div class="toggle-row">
+          <label style="margin:0;">Ativado</label>
+          <select name="enabled">
+            <option value="true" <%= config.antiLink.enabled ? 'selected' : '' %>>Ativado</option>
+            <option value="false" <%= !config.antiLink.enabled ? 'selected' : '' %>>Desativado</option>
+          </select>
+        </div>
+        <label>Domínios permitidos (separados por vírgula)</label>
+        <input type="text" name="allowedDomains" value="<%= (config.antiLink.allowedDomains || []).join(', ') %>"
+               placeholder="ex: tenor.com, youtube.com" />
+        <div style="margin-top:12px;">
+          <button class="btn" type="submit">Salvar Anti-Link</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Boas-vindas -->
+    <div class="card">
+      <h3>👋 Mensagem de boas-vindas</h3>
+      <form method="POST" action="/dashboard/<%= guild.id %>/boasvindas">
+        <div class="toggle-row">
+          <label style="margin:0;">Ativado</label>
+          <select name="enabled">
+            <option value="true" <%= config.welcome.enabled ? 'selected' : '' %>>Ativado</option>
+            <option value="false" <%= !config.welcome.enabled ? 'selected' : '' %>>Desativado</option>
+          </select>
+        </div>
+
+        <label>Canal onde a mensagem será enviada</label>
+        <select name="channelId">
+          <option value="">— selecione —</option>
+          <% channels.forEach(function(c) { %>
+            <option value="<%= c.id %>" <%= config.welcome.channelId === c.id ? 'selected' : '' %>>#<%= c.name %></option>
+          <% }); %>
+        </select>
+
+        <label>Modelo</label>
+        <select name="template">
+          <% templates.forEach(function(t) { %>
+            <option value="<%= t %>" <%= config.welcome.template === t ? 'selected' : '' %>><%= t %></option>
+          <% }); %>
+        </select>
+
+        <label>Mensagem personalizada (use {user} e {server})</label>
+        <textarea name="message" rows="3"><%= config.welcome.message %></textarea>
+
+        <div style="margin-top:12px;">
+          <button class="btn" type="submit">Salvar boas-vindas</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Canais -->
+    <div class="card">
+      <h3>📢 Configuração dos canais</h3>
+      <p style="color:#9aa0a6; font-size:13px;">Marque a função que cada canal deve exercer. Ex: marque "like" para permitir o comando /like só naquele canal.</p>
+      <div class="channel-list">
+        <% channels.forEach(function(c) { %>
+          <form method="POST" action="/dashboard/<%= guild.id %>/canais/<%= c.id %>" class="channel-row">
+            <span style="flex:1;">#<%= c.name %></span>
+            <label style="margin:0; display:flex; align-items:center; gap:4px;">
+              <input type="checkbox" name="funcoes" value="like"
+                <%= (config.channelFunctions[c.id]||[]).includes('like') ? 'checked' : '' %> />
+              like
+            </label>
+            <button class="btn secondary" type="submit" style="padding:4px 10px;">Salvar</button>
+          </form>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

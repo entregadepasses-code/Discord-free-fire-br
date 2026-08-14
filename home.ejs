@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>FREE FIRE BR — Painel</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container" style="text-align:center; margin-top:80px;">
+    <h1 style="color:#ff4500; font-size:32px;">🔥 FREE FIRE BR</h1>
+    <p style="color:#9aa0a6;">Painel de segurança e gerenciamento dos servidores</p>
+
+    <% if (user) { %>
+      <a class="btn" href="/dashboard">Ir para o painel</a>
+    <% } else { %>
+      <a class="btn" href="/auth/login">Entrar com Discord</a>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: freefire-br-bot
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: CLIENT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PANEL_URL
+        sync: false
+      - key: OWNER_IDS
+        sync: false
+      - key: M4S_PLAYERINFO_KEY
+        sync: false
+      - key: M4S_LIKES_KEY
+        sync: false
+      - key: M4S_INTERACT_KEY
+        sync: false

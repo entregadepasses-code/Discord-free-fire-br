@@ -1,0 +1,74 @@
+:root {
+  --bg: #0f1115;
+  --card: #171a21;
+  --accent: #ff4500;
+  --text: #e8e8e8;
+  --muted: #9aa0a6;
+  --border: #262a33;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+header.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+header.topbar h1 { font-size: 18px; margin: 0; color: var(--accent); }
+
+a.btn, button.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+a.btn.secondary, button.btn.secondary { background: #2b2f3a; }
+a.btn.danger, button.btn.danger { background: #b3261e; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+
+.guild-card { display: block; text-decoration: none; color: var(--text); }
+.guild-card img { width: 48px; height: 48px; border-radius: 50%; margin-bottom: 8px; }
+.guild-card .name { font-weight: 600; }
+.guild-card .meta { color: var(--muted); font-size: 13px; }
+
+label { display: block; margin: 12px 0 6px; font-size: 13px; color: var(--muted); }
+input[type=text], select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #0f1115;
+  color: var(--text);
+}
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; }
+.channel-list { max-height: 260px; overflow-y: auto; }
+.channel-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.tag { font-size: 11px; background: #2b2f3a; padding: 2px 8px; border-radius: 999px; color: var(--muted); }

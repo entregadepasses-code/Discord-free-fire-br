@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meus servidores — FREE FIRE BR</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🔥 FREE FIRE BR</h1>
+    <div>
+      <span style="color:#9aa0a6; margin-right:12px;"><%= user.username %></span>
+      <a class="btn secondary" href="/auth/logout">Sair</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Meus servidores</h2>
+    <p style="color:#9aa0a6;">Servidores onde o bot está presente e você é administrador.</p>
+
+    <% if (guilds.length === 0) { %>
+      <div class="card">Nenhum servidor encontrado. Adicione o bot em um servidor onde você é administrador.</div>
+    <% } %>
+
+    <div class="grid">
+      <% guilds.forEach(function(g) { %>
+        <a class="card guild-card" href="/dashboard/<%= g.id %>">
+          <% if (g.icon) { %><img src="<%= g.icon %>" alt="" /><% } %>
+          <div class="name"><%= g.name %></div>
+          <div class="meta"><%= g.memberCount %> membros</div>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</body>
+</html>
